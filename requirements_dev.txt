@@ -1,0 +1,23 @@
+# Development-only dependencies
+
+# Testing
+pytest==8.3.2
+pytest-cov==5.0.0
+
+# Linting & style
+flake8==7.1.1
+flake8-bugbear==24.8.19
+mypy==1.11.2
+
+# Formatting
+black==24.10.0
+isort==5.13.2
+
+# Notebooks & interactive
+jupyter==1.1.1
+ipython==8.28.0
+
+# Type stubs for better editor support (optional but nice)
+types-requests
+types-python-dateutil
+types-tqdm

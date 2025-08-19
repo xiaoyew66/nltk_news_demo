@@ -1,0 +1,75 @@
+{
+  "keywords": [
+    {
+      "word": "canada",
+      "count": 214
+    },
+    {
+      "word": "air",
+      "count": 200
+    },
+    {
+      "word": "flight",
+      "count": 144
+    },
+    {
+      "word": "strike",
+      "count": 138
+    },
+    {
+      "word": "attendant",
+      "count": 98
+    },
+    {
+      "word": "order",
+      "count": 64
+    },
+    {
+      "word": "government",
+      "count": 48
+    },
+    {
+      "word": "union",
+      "count": 38
+    },
+    {
+      "word": "end",
+      "count": 30
+    },
+    {
+      "word": "work",
+      "count": 28
+    },
+    {
+      "word": "defies",
+      "count": 24
+    },
+    {
+      "word": "defy",
+      "count": 24
+    },
+    {
+      "word": "arbitration",
+      "count": 24
+    },
+    {
+      "word": "suspends",
+      "count": 18
+    },
+    {
+      "word": "return",
+      "count": 18
+    }
+  ],
+  "sentiment": {
+    "neg": 0.144,
+    "neu": 0.844,
+    "pos": 0.013,
+    "compound": -0.9997
+  },
+  "meta": {
+    "topn": 15,
+    "source": "data\\aggregate\\news_2025-08-18.txt"
+  },
+  "summary": "Coverage focused on canada, air, flight; overall sentiment was negative (compound -1.00) based on a moderate sample."
+}

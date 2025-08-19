@@ -1,0 +1,123 @@
+=====================================================
+                User Guide – News Analyzer
+=====================================================
+
+This tool fetches news headlines from Google News (or other RSS feeds),
+cleans the text, and analyzes it for keyword frequencies, sentiment,
+entities (NER), entity sentiment, and topics. It can generate charts,
+trend files, alerts, and a polished PDF report.
+
+-----------------------------------------------------
+1. Starting the Tool
+-----------------------------------------------------
+1) Ensure Python 3.13 is installed.
+2) Open the "news-analyzer" folder in Visual Studio Code.
+3) Open a terminal in VS Code.
+
+-----------------------------------------------------
+2. Setting Up the Environment
+-----------------------------------------------------
+Create and activate a virtual environment, then install dependencies.
+
+Windows PowerShell:
+  py -3.13 -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+  pip install -r requirements.txt
+
+(If using NER / Entity Sentiment)
+  pip install spacy
+  python -m spacy download en_core_web_sm
+
+(If using Topics)
+  pip install scikit-learn
+
+-----------------------------------------------------
+3. Fetching News
+-----------------------------------------------------
+Google News query:
+  python fetch_news.py --query "stock market" --limit 300 --out-stem data/Stock_Market
+
+Multiple RSS feeds:
+  python fetch_news.py ^
+    --feed https://rss.cnn.com/rss/edition.rss ^
+    --feed https://feeds.bbci.co.uk/news/rss.xml ^
+    --limit 200 --since-days 7 --out-stem data/World_News
+
+Naming options:
+  --out FILE.txt            (explicit path)
+  --out-stem data/NAME      (writes NAME.txt and NAME.jsonl)
+  --name-from-query         (slugifies query to filenames)
+
+Outputs created:
+  data/NAME.txt             (clean text, for analyzer)
+  data/NAME.jsonl           (raw+clean per item)
+
+-----------------------------------------------------
+4. Analyzing News (Single Topic)
+-----------------------------------------------------
+Example:
+  python app.py --file data/Stock_Market.txt ^
+    --plot both --save charts/ --csv reports/ --json out/ ^
+    --trend --plot-trend --trend-xlsx data/trends/sentiment_trend.xlsx ^
+    --alerts --ner --entity-sentiment --topics 5 --topic-terms 10 --pdf out/
+
+Key outputs:
+  charts/                    (bar_*.png, cloud_*.png, trend_sentiment.png)
+  reports/                   (keywords_*.csv, sentiment_*.csv, entities_*.csv,
+                              entity_sentiment_*.csv, topics_*.csv)
+  data/trends/               (sentiment_trend.csv, sentiment_trend.xlsx)
+  out/                       (results_*.json, report_*.pdf)
+
+-----------------------------------------------------
+5. Comparing Two Topics
+-----------------------------------------------------
+  python app.py --compare data/Air_Canada.txt data/WestJet.txt ^
+    --labels "Air Canada" "WestJet" ^
+    --ner --entity-sentiment --pdf out/compare.pdf
+
+The comparative PDF shows side-by-side:
+  Sentiment, Top Keywords, Top Entities, Entity Sentiment, and summaries.
+Per-side CSVs are placed in reports/ (entities_* and entity_sentiment_*).
+
+-----------------------------------------------------
+6. Understanding Results
+-----------------------------------------------------
+- "Top Keywords" = frequent theme words after cleaning (HTML scrub + stopwords + lemmatization).
+- "Sentiment (VADER)" = Positive / Neutral / Negative / Compound (-1..+1).
+- "Entity Sentiment" = average sentence-level sentiment for each NER entity.
+- "Topics" = clusters with top terms and per-topic word clouds.
+- "Trends" = daily line of compound sentiment (+ top3 keywords).
+- "Alerts" = highlights sudden shifts, regime changes, or lead keyword changes.
+
+-----------------------------------------------------
+7. Dashboard (Optional)
+-----------------------------------------------------
+Run locally (no logins):
+  pip install streamlit
+  streamlit run dashboard.py
+
+Upload/pick/paste text, toggle NER/Topics, view charts/tables, and download CSV/JSON.
+
+-----------------------------------------------------
+8. Cleaning Up
+-----------------------------------------------------
+You can delete generated outputs in data/, charts/, reports/, and out/ at any time.
+They’re ignored by Git. Keep the code files (app.py, fetch_news.py, dashboard.py).
+
+-----------------------------------------------------
+9. Switching from Python 3.11 to 3.13
+-----------------------------------------------------
+For this RSS-based workflow, Python 3.13 is recommended.
+
+1) Remove old venv (optional):
+   Remove-Item -Recurse -Force .venv311
+2) Create a new venv:
+   py -3.13 -m venv .venv
+3) Activate and install:
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+4) Select ".venv" interpreter in VS Code and test scripts.
+
+-----------------------------------------------------
+End of User Guide
+-----------------------------------------------------
